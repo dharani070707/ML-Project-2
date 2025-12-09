@@ -1,0 +1,288 @@
+i\documentclass[16pt,a4paper]{extreport}
+
+\usepackage{times}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{graphicx}
+
+% ------------------- Font and layout -------------------
+\renewcommand\normalsize{\fontsize{14}{19}\selectfont}
+\renewcommand\large{\fontsize{18}{22}\selectfont}
+\renewcommand\Large{\fontsize{20}{25}\selectfont}
+\renewcommand\Huge{\fontsize{26}{32}\selectfont}
+
+\setstretch{1.05}
+\geometry{a4paper,left=1in,right=1in,top=1in,bottom=1in}
+
+% ------------------- Chapter Formatting -------------------
+\titleformat{\chapter}[display]
+{\bfseries\Huge}
+{Chapter \thechapter}
+{1ex}
+{}
+
+% ensure each chapter starts on a new page
+\let\cleardoublepage\clearpage
+
+\begin{document}
+
+% ------------------------ TITLE PAGE ------------------------
+\pagenumbering{gobble} % no page number on title page
+\begin{titlepage}
+\centering
+{\Huge \textbf{Machine Learning Course Project}}\\[20pt]
+{\Large \textbf{AIT-511: Machine Learning}}\\[16pt]
+
+{\LARGE Smoker Status Prediction}\\[8pt]
+{\LARGE Forest Cover Type Classification}\\[28pt]
+
+{\Large Department of Computer Science and Engineering\\
+\textbf{International Institute of Information Technology, Bangalore}}\\[40pt]
+
+{\Large \textbf{Submitted by:}}\\[8pt]
+{\Large \textbf{Dharani Prasad S} \\ Roll No: MT2025043}\\[12pt]
+{\Large \textbf{Abhishek Prasanna} \\ Roll No: MT2025007}\\[30pt]
+
+{\Large Date: December 2025}
+\end{titlepage}
+
+% ------------------------ TOC ------------------------
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\tableofcontents
+\clearpage
+
+% ===========================================================
+% ---------------------- ABSTRACT ----------------------------
+% ===========================================================
+\chapter{Abstract}
+This report presents two machine learning projects developed as part of the AIT-511 course.
+
+\textbf{Smoker Status Prediction:}  
+A binary classification model predicting whether an individual is a smoker based on biomedical and physiological measurements.
+
+\textbf{Forest Cover Type Classification:}  
+A multiclass classification model to predict forest cover types from cartographic and environmental features.  
+Both projects apply preprocessing, feature engineering, and supervised learning models, concluding with performance benchmarking and analysis.
+
+% ===========================================================
+% ----------------- SMOKER STATUS PREDICTION -----------------
+% ===========================================================
+\chapter{Smoker Status Prediction}
+
+\section{Introduction}
+Smoking correlates with liver inflammation, altered lipid patterns, and weakened cardiovascular performance.  
+This project predicts smoking status using structured health attributes such as liver enzymes, cholesterol, hemoglobin, and body mass index (BMI).
+
+\textbf{Objectives:}
+\begin{itemize}
+    \item Clean and preprocess health dataset.
+    \item Engineer relevant biomarkers.
+    \item Compare model performances across ML algorithms.
+\end{itemize}
+
+\section{Dataset Overview}
+\begin{itemize}
+    \item Original records: 38,984
+    \item Final rows after cleaning: 33,467
+    \item Features: 23 biomedical attributes
+    \item Target variable: \texttt{smoking} (binary)
+\end{itemize}
+
+\clearpage
+\section{Preprocessing and Feature Engineering}
+\textbf{BMI calculation:}
+\[
+BMI = \frac{Weight}{Height^2}
+\]
+
+\textbf{AST/ALT ratio:}
+\[
+Ratio = \frac{AST}{ALT}
+\]
+
+\textbf{Transformations:}
+Log-transform applied to AST, ALT, GTP, and triglycerides.  
+Continuous features standardized using \texttt{StandardScaler}.  
+Dataset split into 80\% training and 20\% testing.
+
+
+\section{Model Development}
+Algorithms evaluated:
+\begin{itemize}
+    \item Logistic Regression
+    \item SVM (RBF kernel)
+    \item Multi-Layer Perceptron (Neural Network)
+\end{itemize}
+
+Hyperparameters were tuned using GridSearchCV for improved accuracy.
+
+\section{Results}
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Model} & \textbf{Accuracy} \\ \hline
+Logistic Regression & 72.62\% \\ \hline
+Base SVM & 75.35\% \\ \hline
+MLP & 73.36\% \\ \hline
+Tuned MLP & 74.44\% \\ \hline
+Tuned SVM & \textbf{76.77\%} \\ \hline
+\end{tabular}
+\end{center}
+
+\section{Discussion}
+The SVM classifier achieved the best performance while the neural network, 
+while slightly lower in accuracy, demonstrated robust generalization.
+
+
+% ===========================================================
+% --------------- FOREST COVER TYPE CLASSIFICATION -----------
+% ===========================================================
+\chapter{Forest Cover Type Classification}
+
+\section{Introduction}
+The Forest Cover Type dataset, from the U.S. Forest Service, aims to predict the dominant tree cover type from cartographic variables.  
+It is a multiclass classification problem with 7 possible cover types.
+
+\textbf{Objectives:}
+\begin{itemize}
+    \item Perform data exploration and visualization.
+    \item Engineer numerical and categorical features.
+    \item Benchmark multiple supervised models.
+\end{itemize}
+
+\section{Dataset Overview}
+\begin{itemize}
+    \item Records: 581,012
+    \item Features: 54 (10 continuous + 44 binary)
+    \item Target: \texttt{Cover\_Type} (7 classes)
+\end{itemize}
+
+\section{Exploratory Data Analysis}
+Performed using Seaborn and Matplotlib:
+\begin{itemize}
+    \item Count plots of \texttt{Cover\_Type} distribution.
+    \item Correlation heatmap among continuous features.
+    \item Boxplot for \texttt{Elevation} vs. cover type.
+    \item Violin plot for \texttt{Distance\_To\_Fire\_Points}.
+\end{itemize}
+
+\section{Feature Engineering and Preprocessing}
+\begin{itemize}
+    \item Combined one-hot encoded columns for \texttt{Wilderness\_Area} and \texttt{Soil\_Type}.
+    \item Normalized numeric columns with \texttt{StandardScaler}.
+    \item Split into 80\% train and 20\% test sets.
+\end{itemize}
+
+\section{Model Development}
+Models trained and compared:
+\begin{itemize}
+    \item Logistic Regression
+    \item Linear SVM
+    \item RBF SVM (Tuned)
+    \item MLP Neural Network (Tuned)
+\end{itemize}
+
+\section{Results and Performance Evaluation}
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Model} & \textbf{Accuracy (\%)} & \textbf{Macro F1} & \textbf{Weighted F1} \\ \hline
+Logistic Regression & 81.7 & 0.704 & 0.808 \\ \hline
+Linear SVM & 80.9 & 0.683 & 0.796 \\ \hline
+RBF SVM (Tuned) & 88.5 & 0.833 & 0.882 \\ \hline
+MLP Neural Network (Tuned) & \textbf{91.9} & \textbf{0.871} & \textbf{0.919} \\ \hline
+\end{tabular}
+\end{center}
+
+\section{Model Insights}
+\begin{itemize}
+    \item The \textbf{RBF SVM} significantly outperformed linear models by capturing complex, nonlinear boundaries among soil and elevation features.
+    \item The \textbf{MLP Neural Network} achieved the highest accuracy of 91.9\% and macro F1 of 0.871, demonstrating excellent generalization across all seven classes.
+    \item Lower recall and F1-scores for classes 3 and 6 indicate mild class imbalance, which could be improved with oversampling or class weighting.
+\end{itemize}
+
+\section{Detailed Classification Metrics (Best Model – MLP)}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Class (Cover Type)} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-score} \\ \hline
+1 & 0.891 & 0.874 & 0.882 \\ \hline
+2 & 0.950 & 0.954 & 0.952 \\ \hline
+3 & 0.769 & 0.731 & 0.750 \\ \hline
+4 & 0.897 & 0.949 & 0.922 \\ \hline
+5 & 0.853 & 0.876 & 0.864 \\ \hline
+6 & 0.773 & 0.771 & 0.772 \\ \hline
+7 & 0.941 & 0.963 & 0.952 \\ \hline
+\end{tabular}
+\end{center}
+
+\section{Summary}
+The experiment highlights that:
+\begin{itemize}
+    \item Simpler models (Logistic Regression, Linear SVM) establish solid baselines.
+    \item Kernel-based methods (RBF SVM) capture non-linear relations effectively.
+    \item Deep neural networks (MLP) offer superior performance with sufficient tuning and scaling.
+\end{itemize}
+
+The tuned MLP achieved a final accuracy of \textbf{91.92\%}, making it the most accurate model for forest cover prediction.
+
+% ===========================================================
+% ----------------------- CONCLUSION -------------------------
+% ===========================================================
+\chapter{Conclusion}
+Both projects demonstrated end-to-end application of the machine learning workflow — from preprocessing to model optimization.  
+\begin{itemize}
+    \item \textbf{Smoker Prediction:} SVM achieved 76.77\% accuracy.
+    \item \textbf{Forest Cover Type:} MLP achieved 91.92\% accuracy.
+\end{itemize}
+These results highlight the value of feature engineering, normalization, and hyperparameter tuning in improving predictive models.
+
+% ===========================================================
+% ---------------------- REPORT SUBMISSION -------------------
+% ===========================================================
+\chapter{Report Submission}
+
+\section{Model Usage}
+Each machine learning model was implemented, trained, and evaluated independently to ensure a fair and transparent comparison of their predictive performance.  
+The following workflow was adopted for all experiments:
+
+\begin{enumerate}
+    \item \textbf{Individual Model Implementation:}  
+    Each model — including Logistic Regression, SVM (both Linear and RBF kernels), and MLP Neural Network — was implemented separately using Scikit-learn.  
+    This modular approach ensured that preprocessing, scaling, and parameter tuning were consistently applied across experiments.
+
+    \item \textbf{Hyperparameter Optimization:}  
+    For every model, an extensive search was conducted using \texttt{GridSearchCV} to determine the optimal combination of parameters such as regularization strength, kernel type, learning rate, and hidden-layer architecture.  
+    This step ensured that each model achieved its best possible generalization on unseen data.
+
+    \item \textbf{Evaluation and Validation:}  
+    Model performance was measured using multiple metrics — Accuracy, Macro F1-Score, and Weighted F1-Score — to account for both overall correctness and class balance.  
+    A stratified train–test split (80–20) was used to preserve class distribution across datasets.
+
+    \item \textbf{Comparative Study:}  
+    Results from all trained models were compiled into a comparative table, highlighting the progression of accuracy and F1-scores from baseline linear models to advanced non-linear and neural approaches.  
+    The comparison revealed that while simpler models provided a good foundation, complex models like the RBF-SVM and MLP captured deeper feature interactions, achieving higher accuracies.
+
+    \item \textbf{Performance Interpretation:}  
+    Differences in model accuracy and F1-scores were analyzed in context of dataset characteristics.  
+    For instance, the RBF-SVM outperformed linear models due to its ability to model non-linear decision boundaries in multidimensional feature space.  
+    Similarly, the MLP network achieved the best overall performance by learning hierarchical representations of input variables.
+
+    \item \textbf{Reasoning and Insights:}  
+    The study concluded that model performance was influenced primarily by feature scaling, hyperparameter tuning, and the inherent complexity of the dataset.  
+    Non-linear models proved superior for datasets with strong feature interactions, while linear models remained efficient and interpretable baselines.
+\end{enumerate}
+
+\vspace{10pt}
+This systematic model usage and evaluation approach ensured transparency, comparability, and reproducibility of the experimental results for both projects — Smoker Status Prediction and Forest Cover Type Classification.
+
+\end{document}
